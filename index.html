@@ -1,24 +1,25 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Selamat Tahun Baru 2027 - Hadiah & Doa Acak</title>
-  <meta name="theme-color" content="#FDF7E7">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,500;0,700;0,800;1,600&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FDF7E7" />
+  <title>Selamat Tahun Baru 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #FDF7E7;
-      --cream-dark: #F3E8CE;
-      --brown: #4A2E23;
-      --coral: #E66B5B;
-      --gold: #F5C767;
-      --gold-dark: #D9A13B;
-      --teal: #5BA99B;
-      --plum: #7C5C84;
+      --bg: #FDF7E7;
+      --card: #FFFDF7;
+      --ink: #4A2E23;
+      --muted: #7C5B4B;
+      --coral: #E06D53;
+      --gold: #F6C65B;
+      --gold-dark: #D99B26;
+      --teal: #5BA4A4;
+      --purple: #7B5B8A;
+      --border: #4A2E23;
     }
 
     * {
@@ -29,48 +30,21 @@
     body {
       margin: 0;
       min-height: 100svh;
-      background-color: #EFE5CE;
+      background-color: var(--bg);
       background-image:
-        radial-gradient(#DFD0AF 1px, transparent 1px),
-        radial-gradient(#E8D9B8 1px, transparent 1px);
-      background-size: 28px 28px;
-      background-position: 0 0, 14px 14px;
-      color: var(--brown);
-      font-family: 'Nunito', system-ui, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 16px 12px;
+        radial-gradient(rgba(74, 46, 35, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 15% 15%, rgba(246, 198, 91, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(224, 109, 83, 0.12), transparent 40%);
+      background-size: 22px 22px, 100% 100%, 100% 100%;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      padding: 18px 14px;
       overflow-x: hidden;
     }
 
-    .font-display {
-      font-family: 'Fredoka', system-ui, sans-serif;
-    }
-
-    .font-script {
-      font-family: 'Playfair Display', Georgia, serif;
-    }
-
-    /* Bingkai kartu mobile-first */
-    .phone-card {
-      position: relative;
-      width: 100%;
-      max-width: 430px;
-      min-height: min(820px, calc(100svh - 32px));
-      background-color: var(--cream);
-      border: 3px solid var(--brown);
-      border-radius: 34px;
-      box-shadow:
-        0 18px 40px rgba(74, 46, 35, 0.14),
-        0 6px 0 var(--brown);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Kanvas konfeti di dalam/atas kartu */
-    #confetti-canvas {
+    #confettiCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -79,787 +53,498 @@
       z-index: 50;
     }
 
-    /* Halaman & Transisi */
-    .page-view {
-      display: none;
-      flex-direction: column;
-      flex: 1;
-      padding: 26px 20px 24px;
-      animation: pageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .app {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 30px;
+      box-shadow: 0 10px 0 rgba(74, 46, 35, 0.12), 0 22px 45px rgba(74, 46, 35, 0.1);
+      overflow: hidden;
     }
 
-    .page-view.active {
+    /* Hiasan bendera atas (Halaman 2) */
+    .bunting {
       display: flex;
+      justify-content: center;
+      width: 100%;
+      overflow: hidden;
+      margin-top: -2px;
     }
 
-    @keyframes pageEnter {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    .page {
+      display: none;
+      padding: 30px 22px 26px;
+      text-align: center;
+      animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    /* Animasi elemen ilustrasi */
-    .gift-float {
-      animation: giftFloat 3.4s ease-in-out infinite;
-      transform-origin: center;
+    .page.active {
+      display: block;
+    }
+
+    #page2 {
+      padding-top: 0;
+    }
+
+    .page2-body {
+      padding: 6px 22px 26px;
+    }
+
+    /* Typography */
+    h1 {
+      margin: 0;
+      font-family: "Fredoka", sans-serif;
+      font-size: clamp(2rem, 8.5vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .recipient-pill {
+      display: inline-block;
+      margin: 12px 0 0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(246, 198, 91, 0.25);
+      border: 1.5px solid var(--ink);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sender {
+      margin: 12px 0 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--muted);
+    }
+
+    /* Gift Box Halaman 1 */
+    .gift-stage {
+      margin: 22px auto 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .gift-svg-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
       cursor: pointer;
+      transition: transform 0.25s ease;
     }
 
-    .gift-float:hover {
-      animation: giftWiggle 0.5s ease-in-out infinite;
+    .gift-svg-btn:hover {
+      transform: scale(1.05) rotate(-2deg);
     }
 
-    @keyframes giftFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+    .gift-svg-btn:active {
+      transform: scale(0.95);
     }
 
-    @keyframes giftWiggle {
-      0%, 100% { transform: rotate(0deg) scale(1.03); }
-      25% { transform: rotate(-3deg) scale(1.03); }
-      75% { transform: rotate(3deg) scale(1.03); }
+    .wiggle {
+      animation: wiggle 2.6s ease-in-out infinite;
     }
 
-    .twinkle {
-      animation: twinkle 2.4s ease-in-out infinite;
-      transform-origin: center;
+    /* Tombol Utama */
+    .btn-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
     }
 
-    .twinkle-delay {
-      animation: twinkle 2.4s ease-in-out 1.1s infinite;
-      transform-origin: center;
-    }
-
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.45; transform: scale(0.88); }
-      50% { opacity: 1; transform: scale(1.1); }
-    }
-
-    .bird-bob {
-      animation: birdBob 2.8s ease-in-out infinite;
-      transform-origin: center;
-    }
-
-    @keyframes birdBob {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-4px) rotate(-3deg); }
-    }
-
-    /* Tombol Emas Lembut */
-    .btn-gold {
-      background: linear-gradient(180deg, #FFE08A 0%, #F5C767 100%);
-      color: var(--brown);
-      border: 2.5px solid var(--brown);
-      border-radius: 18px;
-      box-shadow: 0 5px 0 var(--brown), 0 10px 18px rgba(74, 46, 35, 0.14);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-    }
-
-    .btn-gold:hover {
-      filter: brightness(1.03);
-      transform: translateY(-2px);
-      box-shadow: 0 7px 0 var(--brown), 0 14px 22px rgba(74, 46, 35, 0.16);
-    }
-
-    .btn-gold:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 var(--brown);
-    }
-
-    .btn-outline {
-      background: #FFFDF7;
-      color: var(--brown);
-      border: 2px solid var(--brown);
-      border-radius: 14px;
-      box-shadow: 0 3px 0 var(--brown);
+    .btn-primary {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 300px;
+      padding: 15px 20px;
+      border-radius: 16px;
+      border: 2.5px solid var(--border);
+      background: linear-gradient(180deg, #FFE08A 0%, var(--gold) 100%);
+      color: var(--ink);
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--border);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .btn-outline:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 0 var(--brown);
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--border);
     }
 
-    .btn-outline:active {
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--border);
+    }
+
+    .hint-text {
+      margin: 8px 0 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Halaman 2 */
+    .title-open {
+      margin: 10px 0 4px;
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .subtitle-open {
+      margin: 0 0 18px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--coral);
+      text-transform: uppercase;
+    }
+
+    .doa-card {
+      background: #FFFFFF;
+      border: 2.5px solid var(--border);
+      border-radius: 24px;
+      padding: 20px 18px 24px;
+      box-shadow: 0 6px 0 rgba(74, 46, 35, 0.08);
+      margin-bottom: 20px;
+    }
+
+    .doa-card-top {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .doa-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--gold);
+      border: 2px solid var(--border);
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+
+    .doa-icon-wrap {
+      width: 96px;
+      height: 96px;
+      margin: 6px auto 14px;
+      display: grid;
+      place-items: center;
+      border-radius: 24px;
+      background: #FDF7E7;
+      border: 2px solid rgba(74, 46, 35, 0.12);
+    }
+
+    .doa-text {
+      margin: 0;
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    .btn-back {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 28px;
+      border-radius: 14px;
+      border: 2.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--border);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-back:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--border);
+    }
+
+    .btn-back:active {
       transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--brown);
+      box-shadow: 0 2px 0 var(--border);
     }
 
-    /* Kartu Doa */
-    .doa-bubble {
-      background: #FFFDF6;
-      border: 2.5px solid var(--brown);
-      border-radius: 22px;
-      box-shadow: 0 6px 0 rgba(74, 46, 35, 0.12);
+    .open-box-wrap {
+      margin: 18px auto 10px;
+      display: flex;
+      justify-content: center;
     }
 
-    .doa-card-pop {
-      animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    .footer-sign {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .footer-greet {
+      margin: 4px 0 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--coral);
     }
 
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.9) translateY(10px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Bendera bunting atas halaman 2 */
-    .bunting-wrap {
-      margin: -26px -20px 10px;
-      pointer-events: none;
-    }
-
-    /* Badge penerima */
-    .recipient-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #F4E6C5;
-      border: 1.5px solid rgba(74, 46, 35, 0.35);
-      border-radius: 999px;
-      padding: 4px 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--brown);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      15% { transform: rotate(-3deg); }
+      30% { transform: rotate(3deg); }
+      45% { transform: rotate(-2deg); }
+      60% { transform: rotate(0deg); }
     }
   </style>
 </head>
 <body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
-  <!-- Kanvas animasi konfeti -->
-  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <main class="app">
+    <!-- HALAMAN 1: SEBELUM DI-KLIK -->
+    <section id="page1" class="page active" aria-label="Halaman Pembuka">
+      <h1>SELAMAT<br />TAHUN BARU!</h1>
+      <div class="recipient-pill" id="recipientPill" style="display: none;"></div>
+      <p class="sender">Salam hangat, Danu Mahardika</p>
 
-  <!-- Bingkai Kartu Ucapan Mobile-First -->
-  <main class="phone-card" role="main">
-
-    <!-- ==================== HALAMAN 1: SEBELUM DI-KLIK ==================== -->
-    <section id="page1" class="page-view active items-center justify-between text-center" aria-label="Halaman Pembuka">
-
-      <!-- Header -->
-      <div class="w-full pt-2">
-        <span class="inline-block text-[11px] font-extrabold tracking-[0.18em] uppercase text-[#8C5B44] bg-[#F5E8C8] px-3 py-1 rounded-full border border-[#4A2E23]/20 mb-3">
-          Edisi 2027
-        </span>
-
-        <h1 class="font-display text-[2rem] sm:text-[2.2rem] font-bold leading-[1.06] tracking-tight text-[#4A2E23]">
-          SELAMAT<br>TAHUN BARU!
-        </h1>
-
-        <p class="font-display text-[1.15rem] font-semibold text-[#C85A4B] mt-1">
-          Edisi Hadiah &amp; Doa Acak
-        </p>
-
-        <p class="font-script italic text-[1.02rem] text-[#5C3A2D] mt-2">
-          Salam hangat, Danu Mahardika
-        </p>
-
-        <!-- Badge nama penerima opsional dari parameter URL ?untuk=Nama -->
-        <div id="recipientContainer" class="mt-2.5 hidden">
-          <span class="recipient-pill">
-            <span>Untuk:</span>
-            <span id="recipientName" class="text-[#C85A4B]"></span>
-          </span>
-        </div>
+      <div class="gift-stage">
+        <button type="button" class="gift-svg-btn wiggle" id="giftIconBtn" aria-label="Klik kotak hadiah">
+          <svg width="190" height="175" viewBox="0 0 190 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Bintang & kilau -->
+            <path d="M28 52L31 60L39 63L31 66L28 74L25 66L17 63L25 60L28 52Z" fill="#F6C65B" stroke="#4A2E23" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M162 44L164 49L169 51L164 53L162 58L160 53L155 51L160 49L162 44Z" fill="#E06D53" stroke="#4A2E23" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="42" cy="30" r="4" fill="#5BA4A4"/>
+            <circle cx="150" cy="84" r="3.5" fill="#F6C65B"/>
+            <!-- Bayangan -->
+            <ellipse cx="95" cy="158" rx="64" ry="9" fill="#4A2E23" fill-opacity="0.12"/>
+            <!-- Badan kotak -->
+            <rect x="44" y="76" width="102" height="78" rx="10" fill="#E06D53" stroke="#4A2E23" stroke-width="3.5"/>
+            <!-- Pita vertikal -->
+            <rect x="83" y="76" width="24" height="78" fill="#F6C65B" stroke="#4A2E23" stroke-width="3.5"/>
+            <!-- Hiasan bintang kecil -->
+            <circle cx="63" cy="100" r="4.5" fill="#FFFDF7"/>
+            <circle cx="127" cy="126" r="4.5" fill="#FFFDF7"/>
+            <circle cx="65" cy="134" r="3.5" fill="#F6C65B"/>
+            <circle cx="126" cy="96" r="3.5" fill="#5BA4A4"/>
+            <!-- Tutup kotak -->
+            <rect x="36" y="54" width="118" height="26" rx="8" fill="#5BA4A4" stroke="#4A2E23" stroke-width="3.5"/>
+            <rect x="83" y="54" width="24" height="26" fill="#F6C65B" stroke="#4A2E23" stroke-width="3.5"/>
+            <!-- Pita atas -->
+            <path d="M95 54C78 24 48 26 52 46C55 58 76 54 95 54Z" fill="#F6C65B" stroke="#4A2E23" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M95 54C112 24 142 26 138 46C135 58 114 54 95 54Z" fill="#F6C65B" stroke="#4A2E23" stroke-width="3.5" stroke-linejoin="round"/>
+            <circle cx="95" cy="52" r="9" fill="#E06D53" stroke="#4A2E23" stroke-width="3.5"/>
+          </svg>
+        </button>
       </div>
 
-      <!-- Ilustrasi SVG Utama: Kado Pastel + Terompet + Kembang Api + Burung -->
-      <div class="relative w-full max-w-[330px] mx-auto my-2 select-none">
-        <svg viewBox="0 0 340 275" class="w-full h-auto overflow-visible" aria-label="Ilustrasi kotak kado tahun baru pastel">
-          <!-- Kembang api garis tipis kiri -->
-          <g class="twinkle" stroke="#D9A13B" stroke-width="2" stroke-linecap="round">
-            <line x1="58" y1="192" x2="58" y2="176"/>
-            <line x1="58" y1="224" x2="58" y2="208"/>
-            <line x1="42" y1="200" x2="34" y2="200"/>
-            <line x1="82" y1="200" x2="74" y2="200"/>
-            <line x1="47" y1="189" x2="40" y2="182"/>
-            <line x1="69" y1="211" x2="76" y2="218"/>
-            <line x1="69" y1="189" x2="76" y2="182"/>
-            <line x1="47" y1="211" x2="40" y2="218"/>
-          </g>
-
-          <!-- Kembang api garis tipis kanan atas -->
-          <g class="twinkle-delay" stroke="#E66B5B" stroke-width="2" stroke-linecap="round">
-            <line x1="274" y1="48" x2="274" y2="28"/>
-            <line x1="274" y1="90" x2="274" y2="70"/>
-            <line x1="254" y1="59" x2="238" y2="59"/>
-            <line x1="310" y1="59" x2="294" y2="59"/>
-            <line x1="260" y1="45" x2="249" y2="34"/>
-            <line x1="288" y1="73" x2="299" y2="84"/>
-            <line x1="288" y1="45" x2="299" y2="34"/>
-            <line x1="260" y1="73" x2="249" y2="84"/>
-          </g>
-
-          <!-- Kembang api garis tipis kanan bawah -->
-          <g class="twinkle" stroke="#5BA99B" stroke-width="1.8" stroke-linecap="round">
-            <line x1="292" y1="196" x2="292" y2="182"/>
-            <line x1="292" y1="224" x2="292" y2="210"/>
-            <line x1="278" y1="203" x2="266" y2="203"/>
-            <line x1="318" y1="203" x2="306" y2="203"/>
-          </g>
-
-          <!-- Bintang kecil emas -->
-          <path class="twinkle" d="M108 32 L111 40 L119 43 L111 46 L108 54 L105 46 L97 43 L105 40 Z" fill="#F5C767"/>
-          <path class="twinkle-delay" d="M222 18 L224 24 L230 26 L224 28 L222 34 L220 28 L214 26 L220 24 Z" fill="#F5C767"/>
-          <path class="twinkle" d="M90 232 L92 238 L98 240 L92 242 L90 248 L88 242 L82 240 L88 238 Z" fill="#F5C767"/>
-
-          <!-- Terompet Pesta Kiri -->
-          <g transform="translate(26, 56) rotate(-20)">
-            <polygon points="0,42 38,14 54,48" fill="#F5C767" stroke="#4A2E23" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M14,32 L24,45 M26,23 L39,46" stroke="#E66B5B" stroke-width="4" stroke-linecap="round"/>
-            <ellipse cx="46" cy="31" rx="8" ry="18" transform="rotate(-24 46 31)" fill="#FFFDF6" stroke="#4A2E23" stroke-width="2.5"/>
-            <!-- Konfeti keluar dari terompet -->
-            <circle cx="64" cy="14" r="3.5" fill="#E66B5B"/>
-            <circle cx="72" cy="28" r="2.8" fill="#5BA99B"/>
-            <rect x="60" y="38" width="8" height="4" rx="2" transform="rotate(25 60 38)" fill="#7C5C84"/>
-          </g>
-
-          <!-- Burung Kecil Kanan -->
-          <g class="bird-bob" transform="translate(262, 118)">
-            <path d="M10 22 C4 14, 14 4, 26 8 C34 11, 38 20, 32 28 C25 36, 12 34, 10 22 Z" fill="#E8C089" stroke="#4A2E23" stroke-width="2.3"/>
-            <path d="M31 20 L40 16 L34 25" fill="#F5C767" stroke="#4A2E23" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M6 20 C2 18, -2 12, 4 10 C8 8, 12 14, 12 18" fill="#D59A5B" stroke="#4A2E23" stroke-width="2"/>
-            <circle cx="26" cy="16" r="2" fill="#4A2E23"/>
-            <path d="M18 22 C20 26, 26 26, 28 21" fill="none" stroke="#4A2E23" stroke-width="2" stroke-linecap="round"/>
-          </g>
-
-          <!-- Bayangan lembut di bawah kotak kado -->
-          <ellipse cx="170" cy="242" rx="82" ry="12" fill="#4A2E23" opacity="0.12"/>
-
-          <!-- KOTAK KADO UTAMA (Dapat diklik) -->
-          <g id="giftSvgTrigger" class="gift-float" role="button" aria-label="Buka kotak kado">
-            <!-- Pita / Busur Merah Atas -->
-            <path d="M168 88 C132 48, 92 66, 128 96 C140 106, 160 100, 168 96 Z" fill="#E66B5B" stroke="#4A2E23" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M172 88 C208 48, 248 66, 212 96 C200 106, 180 100, 172 96 Z" fill="#F07E6F" stroke="#4A2E23" stroke-width="3" stroke-linejoin="round"/>
-            <circle cx="170" cy="92" r="10" fill="#E66B5B" stroke="#4A2E23" stroke-width="3"/>
-
-            <!-- Tutup Kotak Kado -->
-            <polygon points="88,108 170,84 252,108 170,132" fill="#F5C767" stroke="#4A2E23" stroke-width="3" stroke-linejoin="round"/>
-            <!-- Sisi kiri tutup -->
-            <polygon points="88,108 170,132 170,156 88,132" fill="#5BA99B" stroke="#4A2E23" stroke-width="3" stroke-linejoin="round"/>
-            <!-- Sisi kanan tutup -->
-            <polygon points="170,132 252,108 252,132 170,156" fill="#4A8E82" stroke="#4A2E23" stroke-width="3" stroke-linejoin="round"/>
-
-            <!-- Badan Kotak Kiri (Koral pastel) -->
-            <polygon points="98,135 170,156 170,238 98,216" fill="#F09B7A" stroke="#4A2E23" stroke-width="3" stroke-linejoin="round"/>
-            <!-- Badan Kotak Kanan (Ungu pastel) -->
-            <polygon points="170,156 242,135 242,216 170,238" fill="#7C5C84" stroke="#4A2E23" stroke-width="3" stroke-linejoin="round"/>
-
-            <!-- Bintang-bintang di sisi kiri kotak -->
-            <path d="M118 164 L121 171 L128 172 L123 177 L124 184 L118 180 L112 184 L113 177 L108 172 L115 171 Z" fill="#F5C767"/>
-            <path d="M115 196 L117 201 L122 202 L118 205 L119 210 L115 207 L111 210 L112 205 L108 202 L113 201 Z" fill="#FFFDF6"/>
-
-            <!-- Bintang-bintang di sisi kanan kotak -->
-            <path d="M222 162 L225 169 L232 170 L227 175 L228 182 L222 178 L216 182 L217 175 L212 170 L219 169 Z" fill="#F5C767"/>
-            <path d="M214 196 L216 201 L221 202 L217 205 L218 210 L214 207 L210 210 L211 205 L207 202 L212 201 Z" fill="#F09B7A"/>
-
-            <!-- Pita Vertikal Tengah Kiri -->
-            <polygon points="134,145 152,151 152,232 134,227" fill="#E66B5B" stroke="#4A2E23" stroke-width="2.5" stroke-linejoin="round"/>
-            <!-- Pita Vertikal Tengah Kanan -->
-            <polygon points="188,151 206,145 206,227 188,232" fill="#D55747" stroke="#4A2E23" stroke-width="2.5" stroke-linejoin="round"/>
-
-            <!-- Pita di Tutup -->
-            <polygon points="122,98 140,93 158,128 140,123" fill="#E66B5B" stroke="#4A2E23" stroke-width="2.2" stroke-linejoin="round"/>
-            <polygon points="182,128 200,93 218,98 200,123" fill="#D55747" stroke="#4A2E23" stroke-width="2.2" stroke-linejoin="round"/>
-
-            <!-- Aksen sayap mini lucu di sudut tutup -->
-            <path d="M98 118 C90 112, 92 104, 102 108 C108 110, 108 118, 100 120 Z" fill="#FFFDF6" stroke="#4A2E23" stroke-width="2"/>
-            <path d="M242 118 C250 112, 248 104, 238 108 C232 110, 232 118, 240 120 Z" fill="#FFFDF6" stroke="#4A2E23" stroke-width="2"/>
-          </g>
-        </svg>
-      </div>
-
-      <!-- Tombol Utama & Petunjuk -->
-      <div class="w-full pb-2">
-        <button id="openGiftBtn" type="button" class="btn-gold w-full py-3.5 px-5 font-display text-[1.05rem] sm:text-[1.12rem] font-bold tracking-wide flex items-center justify-center gap-2 cursor-pointer">
-          <span class="text-xl" aria-hidden="true">🎁</span>
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="openGiftBtn">
+          <span>🎁</span>
           <span>KLIK UNTUK BUKA HADIAH</span>
         </button>
+        <p class="hint-text">Kira-kira dapat doa apa ya?</p>
+      </div>
+    </section>
 
-        <div class="flex items-center justify-center gap-2 mt-3.5 text-[#5C3A2D]">
-          <svg width="20" height="16" viewBox="0 0 24 18" fill="none" stroke="#4A2E23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 15 C14 14, 10 9, 8 3"/>
-            <path d="M4 7 L8 2 L12 7"/>
+    <!-- HALAMAN 2: SETELAH DI-KLIK -->
+    <section id="page2" class="page" aria-label="Halaman Doa Spesial">
+      <div class="bunting" aria-hidden="true">
+        <svg width="420" height="36" viewBox="0 0 420 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 4 Q 105 18 210 4 T 420 4" stroke="#4A2E23" stroke-width="2.5" fill="none"/>
+          <polygon points="18,6 48,10 30,30" fill="#E06D53" stroke="#4A2E23" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="62,10 92,11 76,32" fill="#F6C65B" stroke="#4A2E23" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="108,11 138,10 124,32" fill="#5BA4A4" stroke="#4A2E23" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="154,9 184,7 170,29" fill="#E06D53" stroke="#4A2E23" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="236,7 266,9 250,29" fill="#7B5B8A" stroke="#4A2E23" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="282,10 312,11 296,32" fill="#F6C65B" stroke="#4A2E23" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="328,11 358,10 342,32" fill="#5BA4A4" stroke="#4A2E23" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="372,10 402,6 390,30" fill="#E06D53" stroke="#4A2E23" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="page2-body">
+        <h2 class="title-open">🎉 HADIAH TERBUKA! 🎉</h2>
+        <p class="subtitle-open">INI DOA ACAK UNTUKMU:</p>
+
+        <div class="doa-card">
+          <div class="doa-card-top">
+            <span class="doa-badge">DOA SPESIAL</span>
+          </div>
+          <div class="doa-icon-wrap" id="doaIcon"></div>
+          <p class="doa-text" id="doaText"></p>
+        </div>
+
+        <button type="button" class="btn-back" id="backBtn">Kembali</button>
+
+        <div class="open-box-wrap" aria-hidden="true">
+          <svg width="110" height="72" viewBox="0 0 110 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M35 28L20 14L44 10L55 24Z" fill="#F6C65B" stroke="#4A2E23" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M75 28L90 14L66 10L55 24Z" fill="#F6C65B" stroke="#4A2E23" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="28" y="28" width="54" height="36" rx="5" fill="#E06D53" stroke="#4A2E23" stroke-width="2.5"/>
+            <rect x="49" y="28" width="12" height="36" fill="#7B5B8A" stroke="#4A2E23" stroke-width="2.5"/>
+            <circle cx="42" cy="14" r="3" fill="#5BA4A4"/>
+            <circle cx="68" cy="12" r="3" fill="#E06D53"/>
+            <path d="M55 22C55 12 62 6 66 8" stroke="#5BA4A4" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M52 24C48 16 40 16 38 19" stroke="#E06D53" stroke-width="2.5" stroke-linecap="round"/>
           </svg>
-          <p class="text-[0.88rem] font-bold italic">Kira-kira dapat doa apa ya?</p>
         </div>
+
+        <p class="footer-sign">Salam hangat, Danu Mahardika</p>
+        <p class="footer-greet">Selamat Menyambut Tahun Baru!</p>
       </div>
     </section>
-
-    <!-- ==================== HALAMAN 2: SETELAH DI-KLIK ==================== -->
-    <section id="page2" class="page-view items-center justify-between text-center" aria-label="Halaman Doa Terbuka">
-
-      <!-- Bunting Bendera Pastel di bagian atas -->
-      <div class="bunting-wrap w-[calc(100%+40px)]">
-        <svg viewBox="0 0 430 48" class="w-full h-auto" aria-hidden="true">
-          <path d="M-4,4 Q105,34 215,12 Q325,34 434,4" fill="none" stroke="#4A2E23" stroke-width="2"/>
-          <polygon points="18,12 46,18 28,39" fill="#E66B5B" stroke="#4A2E23" stroke-width="1.8"/>
-          <polygon points="62,20 92,22 76,44" fill="#F5C767" stroke="#4A2E23" stroke-width="1.8"/>
-          <polygon points="110,22 140,20 126,43" fill="#5BA99B" stroke="#4A2E23" stroke-width="1.8"/>
-          <polygon points="158,18 188,14 175,38" fill="#F09B7A" stroke="#4A2E23" stroke-width="1.8"/>
-          <polygon points="242,14 272,18 255,38" fill="#7C5C84" stroke="#4A2E23" stroke-width="1.8"/>
-          <polygon points="290,20 320,22 304,43" fill="#F5C767" stroke="#4A2E23" stroke-width="1.8"/>
-          <polygon points="338,22 368,20 354,44" fill="#5BA99B" stroke="#4A2E23" stroke-width="1.8"/>
-          <polygon points="384,18 412,12 402,39" fill="#E66B5B" stroke="#4A2E23" stroke-width="1.8"/>
-        </svg>
-      </div>
-
-      <!-- Header Halaman 2 -->
-      <div class="w-full">
-        <div class="flex items-center justify-center gap-2">
-          <span class="text-xl" aria-hidden="true">🎉</span>
-          <h2 class="font-display text-[1.65rem] sm:text-[1.8rem] font-bold text-[#4A2E23] tracking-tight">
-            HADIAH TERBUKA!
-          </h2>
-          <span class="text-xl" aria-hidden="true">🎉</span>
-        </div>
-        <p class="text-[0.8rem] font-extrabold tracking-[0.14em] uppercase text-[#C85A4B] mt-0.5">
-          INI DOA ACAK UNTUKMU:
-        </p>
-      </div>
-
-      <!-- MODE 1: Tampilan 1 Doa Acak Menonjol -->
-      <div id="singleDoaView" class="w-full my-3">
-        <div id="doaCard" class="doa-bubble doa-card-pop p-5 text-center">
-          <div class="flex items-center justify-between mb-3">
-            <span id="doaBadge" class="inline-block bg-[#F5C767] text-[#4A2E23] border-[1.8px] border-[#4A2E23] rounded-full px-3 py-0.5 font-display text-[0.78rem] font-bold uppercase tracking-wide">
-              DOA 1
-            </span>
-            <span class="text-[0.75rem] font-bold text-[#8C5B44]">Dari 5 doa absurd</span>
-          </div>
-
-          <!-- Wadah Ilustrasi SVG Doa -->
-          <div id="doaIconWrap" class="w-28 h-28 mx-auto my-2 flex items-center justify-center">
-            <!-- Diisi otomatis oleh JavaScript -->
-          </div>
-
-          <!-- Teks Doa -->
-          <p id="doaText" class="font-display text-[1.18rem] sm:text-[1.26rem] font-semibold leading-[1.45] text-[#4A2E23] mt-2"></p>
-        </div>
-
-        <!-- Tombol Aksi -->
-        <div class="flex flex-wrap items-center justify-center gap-2.5 mt-4">
-          <button id="rerollBtn" type="button" class="btn-gold px-5 py-2.5 font-display text-[0.92rem] font-bold flex items-center gap-1.5 cursor-pointer">
-            <span>🎲</span>
-            <span>Acak Doa Lain</span>
-          </button>
-          <button id="backBtn" type="button" class="btn-outline px-4 py-2.5 font-display text-[0.88rem] font-semibold cursor-pointer">
-            Kembali
-          </button>
-        </div>
-
-        <button id="toggleAllBtn" type="button" class="mt-3 text-[0.82rem] font-extrabold text-[#C85A4B] underline underline-offset-4 hover:text-[#4A2E23] transition-colors cursor-pointer">
-          Lihat Semua 5 Doa
-        </button>
-      </div>
-
-      <!-- MODE 2: Tampilan Semua 5 Doa (seperti poster referensi) -->
-      <div id="allDoaView" class="hidden w-full my-3 text-left">
-        <div id="allDoaList" class="space-y-2.5 max-h-[360px] overflow-y-auto pr-1">
-          <!-- Diisi otomatis oleh JavaScript -->
-        </div>
-
-        <div class="flex items-center justify-center gap-2.5 mt-4">
-          <button id="backToSingleBtn" type="button" class="btn-gold px-5 py-2 font-display text-[0.88rem] font-bold cursor-pointer">
-            Kembali ke 1 Doa
-          </button>
-          <button id="backHomeFromAllBtn" type="button" class="btn-outline px-4 py-2 font-display text-[0.85rem] font-semibold cursor-pointer">
-            Halaman 1
-          </button>
-        </div>
-      </div>
-
-      <!-- Footer: Ilustrasi Kotak Kado Terbuka + Semburan Konfeti + Tanda Tangan -->
-      <div class="w-full pt-1">
-        <svg viewBox="0 0 280 96" class="w-[210px] h-auto mx-auto -mb-1" aria-hidden="true">
-          <!-- Semburan pita & bintang dari kotak terbuka -->
-          <path d="M126 36 C118 16, 108 10, 96 14" fill="none" stroke="#E66B5B" stroke-width="3" stroke-linecap="round"/>
-          <path d="M140 30 C138 12, 146 6, 152 10" fill="none" stroke="#5BA99B" stroke-width="3" stroke-linecap="round"/>
-          <path d="M156 36 C168 18, 178 12, 188 18" fill="none" stroke="#F5C767" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="110" cy="24" r="3" fill="#7C5C84"/>
-          <circle cx="174" cy="22" r="3.2" fill="#E66B5B"/>
-          <circle cx="130" cy="14" r="2.5" fill="#F5C767"/>
-
-          <!-- Kotak terbuka bagian dalam (emas bercahaya) -->
-          <polygon points="104,44 140,34 176,44 140,56" fill="#FFE8A3" stroke="#4A2E23" stroke-width="2.2" stroke-linejoin="round"/>
-          <!-- Flap terbuka kiri -->
-          <polygon points="104,44 82,36 118,26 140,34" fill="#F5C767" stroke="#4A2E23" stroke-width="2.2" stroke-linejoin="round"/>
-          <!-- Flap terbuka kanan -->
-          <polygon points="176,44 198,36 162,26 140,34" fill="#F5C767" stroke="#4A2E23" stroke-width="2.2" stroke-linejoin="round"/>
-
-          <!-- Badan kotak bawah kiri -->
-          <polygon points="104,44 140,56 140,90 104,78" fill="#F09B7A" stroke="#4A2E23" stroke-width="2.4" stroke-linejoin="round"/>
-          <!-- Badan kotak bawah kanan -->
-          <polygon points="140,56 176,44 176,78 140,90" fill="#7C5C84" stroke="#4A2E23" stroke-width="2.4" stroke-linejoin="round"/>
-          <!-- Pita vertikal -->
-          <polygon points="118,49 126,52 126,85 118,82" fill="#E66B5B" stroke="#4A2E23" stroke-width="1.8"/>
-          <polygon points="154,52 162,49 162,82 154,85" fill="#D55747" stroke="#4A2E23" stroke-width="1.8"/>
-        </svg>
-
-        <p class="text-[0.82rem] font-bold text-[#4A2E23] leading-snug">
-          Salam hangat, Danu Mahardika
-        </p>
-        <p class="font-script italic text-[0.88rem] text-[#C85A4B]">
-          Selamat Menyambut Tahun Baru!
-        </p>
-      </div>
-    </section>
-
   </main>
 
   <script>
     (() => {
-      // Ambil parameter URL opsional (?untuk=Nama)
+      // Ambil nama penerima dari URL (?untuk=Nama)
       const params = new URLSearchParams(window.location.search);
-      const rawName = (params.get('untuk') || '').trim();
+      const rawName = (params.get("untuk") || "").trim();
+      const recipientPill = document.getElementById("recipientPill");
       if (rawName) {
-        const container = document.getElementById('recipientContainer');
-        const nameEl = document.getElementById('recipientName');
-        nameEl.textContent = rawName;
-        container.classList.remove('hidden');
+        recipientPill.textContent = `Untuk ${rawName}`;
+        recipientPill.style.display = "inline-block";
       }
 
-      // Data 5 Doa Acak lengkap dengan ilustrasi SVG kustom
+      // 20 Doa Acak + Ikon SVG/Emoji
       const prayers = [
-        {
-          id: 1,
-          label: 'DOA 1',
-          text: 'Semoga bumbu mie instanmu selalu dobel & kuahnya pas.',
-          svg: `
-            <svg viewBox="0 0 110 110" class="w-full h-full" aria-label="Ilustrasi semangkuk mie instan">
-              <!-- Uap panas -->
-              <path d="M38 28 C34 22, 42 18, 38 12" fill="none" stroke="#8C5B44" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M55 26 C51 20, 59 16, 55 10" fill="none" stroke="#8C5B44" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M72 28 C68 22, 76 18, 72 12" fill="none" stroke="#8C5B44" stroke-width="2.5" stroke-linecap="round"/>
-              <!-- Sumpit -->
-              <line x1="60" y1="54" x2="98" y2="24" stroke="#C88E56" stroke-width="5" stroke-linecap="round"/>
-              <line x1="60" y1="54" x2="98" y2="24" stroke="#4A2E23" stroke-width="1.6" stroke-linecap="round"/>
-              <line x1="66" y1="60" x2="102" y2="34" stroke="#D9A13B" stroke-width="5" stroke-linecap="round"/>
-              <line x1="66" y1="60" x2="102" y2="34" stroke="#4A2E23" stroke-width="1.6" stroke-linecap="round"/>
-              <!-- Kuah & Mie -->
-              <ellipse cx="55" cy="56" rx="34" ry="12" fill="#F5C767" stroke="#4A2E23" stroke-width="2.6"/>
-              <path d="M30 56 Q38 46 46 56 T62 56 T78 56" fill="none" stroke="#D97E2E" stroke-width="3.2" stroke-linecap="round"/>
-              <path d="M34 50 Q44 40 54 50 T74 50" fill="none" stroke="#E66B5B" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="44" cy="52" r="4" fill="#5BA99B"/>
-              <circle cx="66" cy="52" r="5" fill="#FFFDF6" stroke="#4A2E23" stroke-width="1.5"/>
-              <circle cx="66" cy="52" r="2.2" fill="#F5A623"/>
-              <!-- Mangkuk -->
-              <path d="M21 56 C21 82, 36 92, 55 92 C74 92, 89 82, 89 56 Z" fill="#FFFDF6" stroke="#4A2E23" stroke-width="2.8" stroke-linejoin="round"/>
-              <path d="M26 70 Q55 78 84 70" fill="none" stroke="#E66B5B" stroke-width="3" stroke-linecap="round"/>
-              <rect x="42" y="90" width="26" height="6" rx="3" fill="#E66B5B" stroke="#4A2E23" stroke-width="2.2"/>
-            </svg>`
-        },
-        {
-          id: 2,
-          label: 'DOA 2',
-          text: 'Semoga rezekimu selancar jalan tol jam 2 pagi tanpa macet.',
-          svg: `
-            <svg viewBox="0 0 110 110" class="w-full h-full" aria-label="Ilustrasi kucing kurir naik skuter">
-              <!-- Garis angin kecepatan -->
-              <line x1="10" y1="68" x2="22" y2="68" stroke="#5BA99B" stroke-width="2.5" stroke-linecap="round"/>
-              <line x1="6" y1="76" x2="18" y2="76" stroke="#E66B5B" stroke-width="2.5" stroke-linecap="round"/>
-              <!-- Roda -->
-              <circle cx="36" cy="84" r="10" fill="#4A2E23"/>
-              <circle cx="36" cy="84" r="4" fill="#F5C767"/>
-              <circle cx="78" cy="84" r="10" fill="#4A2E23"/>
-              <circle cx="78" cy="84" r="4" fill="#F5C767"/>
-              <!-- Bodi Skuter -->
-              <path d="M28 76 C28 60, 48 58, 60 72 L78 72 L72 52" fill="#E66B5B" stroke="#4A2E23" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <line x1="66" y1="50" x2="78" y2="50" stroke="#4A2E23" stroke-width="4" stroke-linecap="round"/>
-              <!-- Kotak paket belakang -->
-              <rect x="20" y="46" width="22" height="20" rx="4" fill="#F5C767" stroke="#4A2E23" stroke-width="2.4"/>
-              <line x1="20" y1="54" x2="42" y2="54" stroke="#E66B5B" stroke-width="2.5"/>
-              <!-- Kucing kurir -->
-              <circle cx="56" cy="34" r="14" fill="#E8C089" stroke="#4A2E23" stroke-width="2.4"/>
-              <!-- Telinga -->
-              <polygon points="46,24 44,14 54,21" fill="#E8C089" stroke="#4A2E23" stroke-width="2.2" stroke-linejoin="round"/>
-              <polygon points="62,21 68,14 68,26" fill="#E8C089" stroke="#4A2E23" stroke-width="2.2" stroke-linejoin="round"/>
-              <!-- Wajah senang -->
-              <circle cx="52" cy="34" r="1.8" fill="#4A2E23"/>
-              <circle cx="61" cy="34" r="1.8" fill="#4A2E23"/>
-              <path d="M54 38 Q56.5 41 59 38" fill="none" stroke="#4A2E23" stroke-width="1.8" stroke-linecap="round"/>
-              <!-- Syal / Tangan -->
-              <path d="M48 48 L66 56" stroke="#4A2E23" stroke-width="5" stroke-linecap="round"/>
-              <path d="M48 48 L66 56" stroke="#E8C089" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>`
-        },
-        {
-          id: 3,
-          label: 'DOA 3',
-          text: 'Semoga gak pernah salah kirim chat ke grup keluarga lagi!',
-          svg: `
-            <svg viewBox="0 0 110 110" class="w-full h-full" aria-label="Ilustrasi jam weker kaget">
-              <!-- Garis dering -->
-              <path d="M18 32 Q12 42 18 52" fill="none" stroke="#E66B5B" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M92 32 Q98 42 92 52" fill="none" stroke="#E66B5B" stroke-width="2.5" stroke-linecap="round"/>
-              <!-- Kaki jam -->
-              <line x1="38" y1="84" x2="32" y2="95" stroke="#4A2E23" stroke-width="4" stroke-linecap="round"/>
-              <line x1="72" y1="84" x2="78" y2="95" stroke="#4A2E23" stroke-width="4" stroke-linecap="round"/>
-              <!-- Lonceng atas -->
-              <circle cx="32" cy="28" r="11" fill="#F5C767" stroke="#4A2E23" stroke-width="2.6"/>
-              <circle cx="78" cy="28" r="11" fill="#F5C767" stroke="#4A2E23" stroke-width="2.6"/>
-              <line x1="55" y1="16" x2="55" y2="28" stroke="#4A2E23" stroke-width="3.5" stroke-linecap="round"/>
-              <circle cx="55" cy="14" r="4" fill="#E66B5B" stroke="#4A2E23" stroke-width="2"/>
-              <!-- Badan Jam -->
-              <circle cx="55" cy="58" r="32" fill="#E66B5B" stroke="#4A2E23" stroke-width="2.8"/>
-              <circle cx="55" cy="58" r="24" fill="#FFFDF6" stroke="#4A2E23" stroke-width="2.4"/>
-              <!-- Jarum & Titik -->
-              <circle cx="55" cy="39" r="2" fill="#4A2E23"/>
-              <circle cx="55" cy="77" r="2" fill="#4A2E23"/>
-              <circle cx="36" cy="58" r="2" fill="#4A2E23"/>
-              <circle cx="74" cy="58" r="2" fill="#4A2E23"/>
-              <line x1="55" y1="58" x2="55" y2="44" stroke="#4A2E23" stroke-width="3" stroke-linecap="round"/>
-              <line x1="55" y1="58" x2="66" y2="62" stroke="#E66B5B" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="55" cy="58" r="3" fill="#4A2E23"/>
-            </svg>`
-        },
-        {
-          id: 4,
-          label: 'DOA 4',
-          text: 'Semoga semua utangmu lunas & saldo ATM berkembang biak sendiri!',
-          svg: `
-            <svg viewBox="0 0 110 110" class="w-full h-full" aria-label="Ilustrasi roti panggang berkacamata hitam">
-              <!-- Kaki kecil -->
-              <line x1="44" y1="84" x2="44" y2="96" stroke="#4A2E23" stroke-width="3.5" stroke-linecap="round"/>
-              <line x1="66" y1="84" x2="66" y2="96" stroke="#4A2E23" stroke-width="3.5" stroke-linecap="round"/>
-              <!-- Bentuk Roti Panggang -->
-              <path d="M26 42 C22 24, 38 18, 55 18 C72 18, 88 24, 84 42 L82 82 C82 86, 78 88, 74 88 L36 88 C32 88, 28 86, 28 82 Z" fill="#D59A5B" stroke="#4A2E23" stroke-width="2.8" stroke-linejoin="round"/>
-              <path d="M32 44 C29 30, 41 25, 55 25 C69 25, 81 30, 78 44 L76 79 C76 81, 74 82, 72 82 L38 82 C36 82, 34 81, 34 79 Z" fill="#F6E1B5" stroke="#4A2E23" stroke-width="2"/>
-              <!-- Kacamata Hitam Keren -->
-              <rect x="34" y="42" width="19" height="13" rx="4" fill="#2A1B15"/>
-              <rect x="57" y="42" width="19" height="13" rx="4" fill="#2A1B15"/>
-              <line x1="53" y1="47" x2="57" y2="47" stroke="#2A1B15" stroke-width="3"/>
-              <!-- Kilap kacamata -->
-              <line x1="38" y1="46" x2="43" y2="51" stroke="#FFFDF6" stroke-width="2" stroke-linecap="round"/>
-              <line x1="61" y1="46" x2="66" y2="51" stroke="#FFFDF6" stroke-width="2" stroke-linecap="round"/>
-              <!-- Senyum santai -->
-              <path d="M46 66 Q55 74 64 66" fill="none" stroke="#4A2E23" stroke-width="2.6" stroke-linecap="round"/>
-              <!-- Kilau emas -->
-              <path d="M90 22 L92 27 L97 29 L92 31 L90 36 L88 31 L83 29 L88 27 Z" fill="#F5C767"/>
-              <path d="M18 58 L20 62 L24 64 L20 66 L18 70 L16 66 L12 64 L16 62 Z" fill="#F5C767"/>
-            </svg>`
-        },
-        {
-          id: 5,
-          label: 'DOA 5',
-          text: 'Semoga tidurmu nyenyak & gak kebangun pas mimpi dapet duit!',
-          svg: `
-            <svg viewBox="0 0 110 110" class="w-full h-full" aria-label="Ilustrasi naga hijau kecil minum es teh">
-              <!-- Sayap kecil -->
-              <path d="M36 56 C20 44, 18 64, 34 68 Z" fill="#F5C767" stroke="#4A2E23" stroke-width="2.2" stroke-linejoin="round"/>
-              <!-- Ekor -->
-              <path d="M38 78 C24 84, 18 74, 24 68" fill="none" stroke="#5BA99B" stroke-width="8" stroke-linecap="round"/>
-              <path d="M38 78 C24 84, 18 74, 24 68" fill="none" stroke="#4A2E23" stroke-width="2.2" stroke-linecap="round"/>
-              <!-- Badan Naga -->
-              <ellipse cx="48" cy="70" rx="18" ry="20" fill="#5BA99B" stroke="#4A2E23" stroke-width="2.6"/>
-              <ellipse cx="52" cy="73" rx="10" ry="13" fill="#B8E0D6"/>
-              <!-- Kepala Naga -->
-              <circle cx="48" cy="40" r="16" fill="#5BA99B" stroke="#4A2E23" stroke-width="2.6"/>
-              <!-- Tanduk kecil -->
-              <polygon points="36,28 32,16 44,24" fill="#F5C767" stroke="#4A2E23" stroke-width="2" stroke-linejoin="round"/>
-              <polygon points="52,24 60,16 58,28" fill="#F5C767" stroke="#4A2E23" stroke-width="2" stroke-linejoin="round"/>
-              <!-- Mata & Pipi -->
-              <circle cx="43" cy="38" r="2.2" fill="#4A2E23"/>
-              <circle cx="54" cy="38" r="2.2" fill="#4A2E23"/>
-              <circle cx="38" cy="43" r="3" fill="#F09B7A" opacity="0.7"/>
-              <path d="M46 46 Q49 49 52 46" fill="none" stroke="#4A2E23" stroke-width="2" stroke-linecap="round"/>
-              <!-- Gelas Es Teh -->
-              <polygon points="70,56 90,56 86,88 74,88" fill="#D59A5B" stroke="#4A2E23" stroke-width="2.4" stroke-linejoin="round"/>
-              <rect x="68" y="52" width="24" height="5" rx="2.5" fill="#FFFDF6" stroke="#4A2E23" stroke-width="2"/>
-              <rect x="74" y="64" width="6" height="6" rx="1.5" fill="#FFFDF6" opacity="0.7"/>
-              <rect x="81" y="72" width="5" height="5" rx="1.5" fill="#FFFDF6" opacity="0.7"/>
-              <!-- Sedotan -->
-              <path d="M80 52 L80 42 L60 44" fill="none" stroke="#E66B5B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>`
-        }
+        { emoji: "🍜", text: "Semoga bumbu mie instanmu selalu dobel, kuahnya pas, dan nggak pernah kelembekan." },
+        { emoji: "🛵", text: "Semoga rezekimu selancar jalan tol jam 2 pagi tanpa macet." },
+        { emoji: "💬", text: "Semoga gak pernah salah kirim chat ke grup keluarga lagi!" },
+        { emoji: "💰", text: "Semoga semua utangmu lunas & saldo ATM berkembang biak sendiri!" },
+        { emoji: "😴", text: "Semoga tidurmu nyenyak & gak kebangun pas mimpi dapet duit!" },
+        { emoji: "🅿️", text: "Semoga tiap cari parkir di mall atau minimarket, selalu dapat spot tepat di depan pintu." },
+        { emoji: "🔋", text: "Semoga baterai HP kamu awet terus, nggak pernah drop di saat paling penting." },
+        { emoji: "🌶️", text: "Semoga setiap pesan makan online, porsinya selalu lebih banyak dan sambalnya nggak pelit." },
+        { emoji: "🌤️", text: "Semoga pas lupa bawa payung cuaca selalu cerah, dan pas mager keluar turun hujan adem." },
+        { emoji: "⏰", text: "Semoga bangun tidur selalu segar sebelum alarm bunyi, tanpa drama pencet snooze lima kali." },
+        { emoji: "🛒", text: "Semoga barang yang kamu incar di keranjang belanja tiba-tiba diskon gede dan gratis ongkir." },
+        { emoji: "💇", text: "Semoga setiap hari adalah good hair day, bahkan pas baru bangun tidur." },
+        { emoji: "⚡", text: "Semoga di mana pun kamu antre—di kasir atau di jalan—selalu dapat jalur yang paling cepat." },
+        { emoji: "☕", text: "Semoga takaran manis dan pahit di hidupmu selalu pas, kayak kopi susu atau teh favoritmu." },
+        { emoji: "🔑", text: "Semoga kunci, kacamata, atau barang kecil yang sering 'pindah sendiri' selalu gampang ketemu." },
+        { emoji: "📸", text: "Semoga setiap kali difotoin teman, hasilnya langsung cakep tanpa perlu diulang 20 kali." },
+        { emoji: "📶", text: "Semoga sinyal internet di sekitarmu selalu kencang dan nggak pernah muter-muter pas lagi seru." },
+        { emoji: "🏖️", text: "Semoga hari liburmu terasa lebih panjang dan hari Senin datangnya pelan-pelan aja." },
+        { emoji: "🧘", text: "Semoga hatimu selalu adem, sabar menghadapi orang-orang random yang lewat di hidupmu." },
+        { emoji: "⚖️", text: "Semoga makan enak apa pun tetap sehat dan timbangan selalu bersahabat dengan perasaanmu." }
       ];
 
-      // Elemen DOM
-      const page1 = document.getElementById('page1');
-      const page2 = document.getElementById('page2');
-      const openGiftBtn = document.getElementById('openGiftBtn');
-      const giftSvgTrigger = document.getElementById('giftSvgTrigger');
-      const rerollBtn = document.getElementById('rerollBtn');
-      const backBtn = document.getElementById('backBtn');
-      const toggleAllBtn = document.getElementById('toggleAllBtn');
-      const singleDoaView = document.getElementById('singleDoaView');
-      const allDoaView = document.getElementById('allDoaView');
-      const allDoaList = document.getElementById('allDoaList');
-      const backToSingleBtn = document.getElementById('backToSingleBtn');
-      const backHomeFromAllBtn = document.getElementById('backHomeFromAllBtn');
+      const page1 = document.getElementById("page1");
+      const page2 = document.getElementById("page2");
+      const openGiftBtn = document.getElementById("openGiftBtn");
+      const giftIconBtn = document.getElementById("giftIconBtn");
+      const backBtn = document.getElementById("backBtn");
+      const doaIcon = document.getElementById("doaIcon");
+      const doaText = document.getElementById("doaText");
 
-      const doaCard = document.getElementById('doaCard');
-      const doaBadge = document.getElementById('doaBadge');
-      const doaIconWrap = document.getElementById('doaIconWrap');
-      const doaText = document.getElementById('doaText');
-
-      let lastIndex = -1;
-
-      function showRandomPrayer() {
-        let index;
-        do {
-          index = Math.floor(Math.random() * prayers.length);
-        } while (index === lastIndex && prayers.length > 1);
-
-        lastIndex = index;
-        const item = prayers[index];
-
-        doaBadge.textContent = item.label;
-        doaIconWrap.innerHTML = item.svg;
-        doaText.textContent = item.text;
-
-        // Restart animasi pop
-        doaCard.classList.remove('doa-card-pop');
-        void doaCard.offsetWidth;
-        doaCard.classList.add('doa-card-pop');
+      function openSurprise() {
+        const chosen = prayers[Math.floor(Math.random() * prayers.length)];
+        doaIcon.innerHTML = `<span style="font-size: 3.1rem; line-height: 1;">${chosen.emoji}</span>`;
+        doaText.textContent = chosen.text;
+        page1.classList.remove("active");
+        page2.classList.add("active");
+        fireConfetti();
       }
 
-      // Render daftar lengkap 5 doa untuk tombol "Lihat Semua 5 Doa"
-      function renderAllPrayers() {
-        allDoaList.innerHTML = prayers.map(item => `
-          <div class="doa-bubble p-3 flex items-center gap-3">
-            <div class="w-16 h-16 shrink-0">${item.svg}</div>
-            <div class="text-left">
-              <span class="inline-block bg-[#F5C767] text-[#4A2E23] border border-[#4A2E23] rounded-full px-2 py-0.5 font-display text-[0.68rem] font-bold mb-1">
-                ${item.label}
-              </span>
-              <p class="font-display text-[0.88rem] leading-snug text-[#4A2E23] font-semibold">
-                ${item.text}
-              </p>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      renderAllPrayers();
-
-      // Navigasi
-      function openGift() {
-        showRandomPrayer();
-        singleDoaView.classList.remove('hidden');
-        allDoaView.classList.add('hidden');
-        page1.classList.remove('active');
-        page2.classList.add('active');
-        launchConfetti(85);
-      }
-
-      function goHome() {
-        page2.classList.remove('active');
-        page1.classList.add('active');
-      }
-
-      openGiftBtn.addEventListener('click', openGift);
-      giftSvgTrigger.addEventListener('click', openGift);
-
-      rerollBtn.addEventListener('click', () => {
-        showRandomPrayer();
-        launchConfetti(45);
+      openGiftBtn.addEventListener("click", openSurprise);
+      giftIconBtn.addEventListener("click", openSurprise);
+      backBtn.addEventListener("click", () => {
+        page2.classList.remove("active");
+        page1.classList.add("active");
       });
 
-      backBtn.addEventListener('click', goHome);
-      backHomeFromAllBtn.addEventListener('click', goHome);
-
-      toggleAllBtn.addEventListener('click', () => {
-        singleDoaView.classList.add('hidden');
-        allDoaView.classList.remove('hidden');
-      });
-
-      backToSingleBtn.addEventListener('click', () => {
-        allDoaView.classList.add('hidden');
-        singleDoaView.classList.remove('hidden');
-      });
-
-      // Sistem Konfeti Pastel
-      const canvas = document.getElementById('confetti-canvas');
-      const ctx = canvas.getContext('2d');
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let particles = [];
+      // Animasi Konfeti Ringan
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      let pieces = [];
       let rafId = null;
-
-      const confettiColors = ['#E66B5B', '#F5C767', '#5BA99B', '#7C5C84', '#F09B7A'];
+      const colors = ["#F6C65B", "#E06D53", "#5BA4A4", "#7B5B8A", "#4A2E23"];
 
       function resizeCanvas() {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
       }
 
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
+      function fireConfetti() {
+        resizeCanvas();
+        pieces = Array.from({ length: 70 }, () => ({
+          x: canvas.width * 0.5 + (Math.random() - 0.5) * 140,
+          y: canvas.height * 0.42,
+          vx: (Math.random() - 0.5) * 11,
+          vy: -6 - Math.random() * 7,
+          size: 5 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.25,
+          life: 90 + Math.random() * 45
+        }));
 
-      function launchConfetti(count = 70) {
-        if (!ctx || reduceMotion) return;
-        const originX = window.innerWidth / 2;
-        const originY = window.innerHeight * 0.42;
-
-        for (let i = 0; i < count; i++) {
-          const angle = Math.random() * Math.PI * 2;
-          const velocity = 4 + Math.random() * 8;
-          particles.push({
-            x: originX,
-            y: originY,
-            vx: Math.cos(angle) * velocity,
-            vy: Math.sin(angle) * velocity - 4.5,
-            size: 6 + Math.random() * 6,
-            color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
-            rotation: Math.random() * Math.PI * 2,
-            vr: (Math.random() - 0.5) * 0.25,
-            life: 1,
-            decay: 0.008 + Math.random() * 0.008,
-            shape: Math.random() > 0.4 ? 'rect' : 'circle'
-          });
-        }
-
-        if (!rafId) {
-          animateConfetti();
-        }
+        if (rafId) cancelAnimationFrame(rafId);
+        animateConfetti();
       }
 
       function animateConfetti() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        particles = particles.filter(p => p.life > 0);
-        for (const p of particles) {
+        pieces = pieces.filter((p) => p.life > 0);
+        for (const p of pieces) {
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.2;
-          p.vx *= 0.99;
-          p.rotation += p.vr;
-          p.life -= p.decay;
+          p.vy += 0.28;
+          p.rot += p.vrot;
+          p.life -= 1;
 
           ctx.save();
           ctx.translate(p.x, p.y);
-          ctx.rotate(p.rotation);
-          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.max(0, Math.min(1, p.life / 35));
           ctx.fillStyle = p.color;
-
-          if (p.shape === 'rect') {
-            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
-          } else {
-            ctx.beginPath();
-            ctx.arc(0, 0, p.size * 0.4, 0, Math.PI * 2);
-            ctx.fill();
-          }
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
           ctx.restore();
         }
-
-        if (particles.length > 0) {
+        if (pieces.length > 0) {
           rafId = requestAnimationFrame(animateConfetti);
         } else {
-          rafId = null;
           ctx.clearRect(0, 0, canvas.width, canvas.height);
         }
       }
+
+      window.addEventListener("resize", resizeCanvas, { passive: true });
     })();
   </script>
 </body>
