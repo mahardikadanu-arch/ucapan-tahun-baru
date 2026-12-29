@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101820">
-  <meta name="description" content="Ucapan tahun baru penuh harapan dan doa.">
+  <meta name="description" content="Ucapan tahun baru 2027 dengan hadiah doa acak.">
   <title>Selamat Tahun Baru 2027</title>
 
   <style>
@@ -13,6 +12,7 @@
       color-scheme: dark;
       --bg: #101820;
       --gold: #f4ca78;
+      --gold-soft: rgba(244, 202, 120, 0.25);
       --muted: #c4c8cb;
     }
 
@@ -28,17 +28,8 @@
       overflow-x: hidden;
       padding: 28px 18px;
       background:
-        radial-gradient(
-          ellipse at 50% 0%,
-          rgba(53,83,91,.42),
-          transparent 55%
-        ),
-        linear-gradient(
-          145deg,
-          #101820,
-          #17232b 55%,
-          #101820
-        );
+        radial-gradient(ellipse at 50% 0%, rgba(53, 83, 91, .42), transparent 55%),
+        linear-gradient(145deg, #101820, #17232b 55%, #101820);
       color: #fff;
       font-family: Georgia, "Times New Roman", serif;
     }
@@ -55,24 +46,29 @@
     main {
       position: relative;
       z-index: 1;
-      width: min(100%, 560px);
-      padding: clamp(30px, 7vw, 54px)
-               clamp(22px, 6vw, 48px);
+      width: min(100%, 540px);
+      padding: clamp(32px, 7vw, 52px) clamp(24px, 6vw, 44px);
       text-align: center;
-      border: 1px solid rgba(244,202,120,.28);
+      border: 1px solid rgba(244, 202, 120, .28);
       border-radius: 26px;
-      background: linear-gradient(
-        160deg,
-        rgba(255,255,255,.085),
-        rgba(255,255,255,.025)
-      );
-      box-shadow: 0 24px 80px rgba(0,0,0,.28);
-      backdrop-filter: blur(8px);
+      background: linear-gradient(160deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .025));
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .32);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       animation: rise .8s ease-out both;
     }
 
+    .page {
+      display: none;
+      animation: fadeIn .5s ease-out both;
+    }
+
+    .page.active {
+      display: block;
+    }
+
     .eyebrow {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       color: var(--gold);
       font: 600 .72rem/1.4 system-ui, sans-serif;
       letter-spacing: .24em;
@@ -80,19 +76,19 @@
     }
 
     .ornament {
-      width: 54px;
+      width: 48px;
       height: 1px;
-      margin: 0 auto 24px;
+      margin: 0 auto 22px;
       background: var(--gold);
-      opacity: .8;
+      opacity: .75;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(2.45rem, 11vw, 4.35rem);
+      font-size: clamp(2.3rem, 10vw, 3.8rem);
       font-weight: 500;
-      line-height: 1.02;
-      letter-spacing: -.045em;
+      line-height: 1.05;
+      letter-spacing: -.035em;
     }
 
     h1 span {
@@ -103,90 +99,191 @@
     .recipient {
       display: inline-block;
       max-width: 100%;
-      margin: 26px 0 0;
-      padding: 8px 17px;
-      border: 1px solid rgba(244,202,120,.35);
+      margin: 22px 0 0;
+      padding: 7px 16px;
+      border: 1px solid rgba(244, 202, 120, .35);
       border-radius: 999px;
       color: #f8e6c2;
-      font: 500 .95rem/1.4 system-ui, sans-serif;
+      font: 500 .92rem/1.4 system-ui, sans-serif;
       overflow-wrap: anywhere;
     }
 
     .message {
       max-width: 390px;
-      margin: 26px auto 0;
+      margin: 22px auto 0;
       color: var(--muted);
-      font: 400 clamp(.98rem, 3.8vw, 1.08rem)/1.8
-            system-ui, sans-serif;
+      font: 400 clamp(.95rem, 3.6vw, 1.04rem)/1.75 system-ui, sans-serif;
     }
 
-    .year {
-      margin: 30px 0 0;
+    /* Elemen Hadiah Halaman 1 */
+    .gift-wrapper {
+      margin: 34px auto 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .gift-btn {
+      appearance: none;
+      background: linear-gradient(145deg, rgba(244, 202, 120, .18), rgba(244, 202, 120, .06));
+      border: 1px solid rgba(244, 202, 120, .5);
+      border-radius: 20px;
+      padding: 20px 30px;
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .gift-btn:hover,
+    .gift-btn:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 32px rgba(244, 202, 120, .18);
+      outline: none;
+    }
+
+    .gift-btn:active {
+      transform: scale(.97);
+    }
+
+    .gift-icon {
+      width: 48px;
+      height: 48px;
+      stroke: var(--gold);
+      transition: transform .3s ease;
+    }
+
+    .gift-btn:hover .gift-icon {
+      transform: rotate(-6deg) scale(1.08);
+    }
+
+    .gift-label {
+      font: 600 .88rem/1.2 system-ui, sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
       color: var(--gold);
-      font: 500 clamp(3.5rem, 17vw, 6.2rem)/1
-           system-ui, sans-serif;
-      letter-spacing: -.075em;
     }
 
-    .closing {
-      margin: 22px 0 0;
-      color: #e8e1d5;
-      font-size: 1.02rem;
+    .gift-hint {
+      margin: 0;
+      font: italic .88rem/1.4 Georgia, serif;
+      color: rgba(255, 255, 255, .55);
+    }
+
+    /* Elemen Doa Halaman 2 */
+    .doa-badge {
+      display: inline-block;
+      margin: 10px 0 18px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(244, 202, 120, .12);
+      border: 1px solid rgba(244, 202, 120, .3);
+      color: var(--gold);
+      font: 600 .75rem/1 system-ui, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .doa-card {
+      margin: 10px auto 28px;
+      padding: 28px 22px;
+      border-radius: 20px;
+      background: rgba(16, 24, 32, .55);
+      border: 1px solid rgba(244, 202, 120, .25);
+    }
+
+    .doa-text {
+      margin: 0;
+      font-size: clamp(1.18rem, 4.5vw, 1.42rem);
+      line-height: 1.65;
+      color: #f8f1e3;
       font-style: italic;
-      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .btn-secondary,
+    .btn-ghost {
+      appearance: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font: 500 .84rem/1 system-ui, sans-serif;
+      letter-spacing: .04em;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+
+    .btn-secondary {
+      background: var(--gold);
+      border: 1px solid var(--gold);
+      color: #101820;
+      font-weight: 600;
+    }
+
+    .btn-secondary:hover {
+      background: #fae0a5;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, .25);
+      color: #e8e1d5;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(244, 202, 120, .6);
+      color: var(--gold);
     }
 
     .signature {
-      margin: 26px 0 0;
+      margin: 28px 0 0;
       color: #e8e1d5;
-      font: italic 1rem/1.8 Georgia, serif;
+      font: italic .96rem/1.75 Georgia, serif;
     }
 
     .signature strong {
       display: inline-block;
-      margin-top: 3px;
+      margin-top: 2px;
       color: var(--gold);
-      font-size: 1.2rem;
+      font-size: 1.14rem;
       font-weight: 600;
       letter-spacing: .02em;
     }
 
     footer {
-      margin-top: 34px;
-      color: rgba(255,255,255,.42);
-      font: 500 .68rem/1.5 system-ui, sans-serif;
+      margin-top: 28px;
+      color: rgba(255, 255, 255, .4);
+      font: 500 .66rem/1.5 system-ui, sans-serif;
       letter-spacing: .16em;
       text-transform: uppercase;
     }
 
     @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    @media (max-width: 380px) {
-      main {
-        border-radius: 20px;
-      }
-
-      .message {
-        line-height: 1.7;
-      }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
       }
     }
   </style>
@@ -197,67 +294,128 @@
   <canvas id="fireworks" aria-hidden="true"></canvas>
 
   <main>
-    <p class="eyebrow">Satu tahun penuh cerita</p>
+    <!-- HALAMAN 1: DEPAN / KLIK HADIAH -->
+    <section id="page1" class="page active" aria-label="Halaman Pembuka">
+      <p class="eyebrow">Menyambut Tahun 2027</p>
+      <div class="ornament" aria-hidden="true"></div>
 
-    <div class="ornament" aria-hidden="true"></div>
+      <h1>
+        Selamat
+        <span>Tahun Baru</span>
+      </h1>
 
-    <h1>
-      Selamat
-      <span>Tahun Baru</span>
-    </h1>
+      <p class="recipient" id="recipient">Untuk teman</p>
 
-    <p class="recipient" id="recipient">
-      Untuk teman
-    </p>
+      <p class="message">
+        Terima kasih telah menjadi bagian dari perjalanan tahun ini.
+        Ada satu hadiah kecil berisi doa acak khusus untukmu.
+      </p>
 
-    <p class="message">
-      Terima kasih telah menjadi bagian dari perjalanan tahun ini.
-      Semoga hal-hal baik menemukan jalannya, harapan tumbuh menjadi nyata,
-      dan setiap langkah baru membawa arti.
-    </p>
+      <div class="gift-wrapper">
+        <button type="button" class="gift-btn" id="openGiftBtn" aria-label="Klik untuk membuka hadiah doa acak">
+          <svg class="gift-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+            <path d="M12 8v13"></path>
+            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+            <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+          </svg>
+          <span class="gift-label">Klik Buka Hadiah</span>
+        </button>
+        <p class="gift-hint">Kira-kira dapat doa apa ya?</p>
+      </div>
 
-    <p class="year" aria-label="Tahun 2027">
-      2027
-    </p>
+      <p class="signature">
+        Salam hangat,<br>
+        <strong>Danu Mahardika</strong>
+      </p>
+    </section>
 
-    <p class="closing">
-      Semoga tahun yang baru lebih hangat, bermakna,
-      dan penuh kesempatan.
-    </p>
+    <!-- HALAMAN 2: ISI DOA ACAK -->
+    <section id="page2" class="page" aria-label="Halaman Doa">
+      <p class="eyebrow">Hadiah Terbuka</p>
+      <div class="ornament" aria-hidden="true"></div>
 
-    <p class="signature">
-      Dengan hangat,<br>
-      <strong>Danu Mahardika</strong>
-    </p>
+      <span class="doa-badge" id="doaNumber">Doa Acak</span>
 
-    <footer>
-      Menutup lembar lama · Menyambut cerita baru
-    </footer>
+      <div class="doa-card">
+        <p class="doa-text" id="doaText"></p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-secondary" id="rerollBtn">Acak Doa Lain</button>
+        <button type="button" class="btn-ghost" id="backBtn">Kembali</button>
+      </div>
+
+      <p class="signature">
+        Salam hangat,<br>
+        <strong>Danu Mahardika</strong>
+      </p>
+
+      <footer>
+        Menutup lembar lama · Menyambut cerita baru
+      </footer>
+    </section>
   </main>
 
   <script>
     (() => {
-      // Mengambil nama penerima dari URL
-      const params = new URLSearchParams(
-        window.location.search
-      );
-
+      // Ambil nama penerima dari parameter URL (?untuk=Nama)
+      const params = new URLSearchParams(window.location.search);
       const rawName = (params.get('untuk') || '').trim();
       const recipient = rawName || 'teman';
+      document.getElementById('recipient').textContent = `Untuk ${recipient}`;
 
-      // Menampilkan nama sebagai teks biasa
-      document.getElementById('recipient').textContent =
-        `Untuk ${recipient}`;
+      // Daftar 5 doa acak
+      const prayers = [
+        "Semoga bumbu mie instanmu selalu dobel, kuahnya pas, dan nggak pernah kelembekan.",
+        "Semoga rezekimu selancar jalan tol jam 2 pagi tanpa macet dan tanpa saldo e-toll kurang.",
+        "Semoga di tahun ini nggak pernah salah kirim chat curhat ke grup keluarga besar lagi.",
+        "Semoga semua urusan dan utangmu segera lunas, sementara saldo rekening berkembang biak sendiri.",
+        "Semoga tidurmu selalu nyenyak dan nggak pernah kebangun tepat di bagian paling seru mimpi dapat duit."
+      ];
 
-      // Pengaturan canvas
+      const page1 = document.getElementById('page1');
+      const page2 = document.getElementById('page2');
+      const openGiftBtn = document.getElementById('openGiftBtn');
+      const rerollBtn = document.getElementById('rerollBtn');
+      const backBtn = document.getElementById('backBtn');
+      const doaNumber = document.getElementById('doaNumber');
+      const doaText = document.getElementById('doaText');
+
+      let lastIndex = -1;
+
+      function pickRandomPrayer() {
+        let index;
+        do {
+          index = Math.floor(Math.random() * prayers.length);
+        } while (index === lastIndex && prayers.length > 1);
+
+        lastIndex = index;
+        doaNumber.textContent = `Doa #${index + 1} dari 5`;
+        doaText.textContent = `“${prayers[index]}”`;
+      }
+
+      openGiftBtn.addEventListener('click', () => {
+        pickRandomPrayer();
+        page1.classList.remove('active');
+        page2.classList.add('active');
+        burst();
+      });
+
+      rerollBtn.addEventListener('click', () => {
+        pickRandomPrayer();
+        burst();
+      });
+
+      backBtn.addEventListener('click', () => {
+        page2.classList.remove('active');
+        page1.classList.add('active');
+      });
+
+      // Animasi kembang api canvas
       const canvas = document.getElementById('fireworks');
       const ctx = canvas.getContext('2d');
-
-      const reduceMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches;
-
-      if (!ctx || reduceMotion) return;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       let width = 0;
       let height = 0;
@@ -265,44 +423,28 @@
       let animationFrame = 0;
       let lastBurst = 0;
 
-      const colors = [
-        '#f4ca78',
-        '#f7eee0',
-        '#9dc8c3',
-        '#e9a7a0'
-      ];
+      const colors = ['#f4ca78', '#f7eee0', '#9dc8c3', '#e9a7a0'];
 
       function resize() {
-        const ratio = Math.min(
-          window.devicePixelRatio || 1,
-          2
-        );
-
+        if (!ctx) return;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
         width = window.innerWidth;
         height = window.innerHeight;
-
         canvas.width = Math.round(width * ratio);
         canvas.height = Math.round(height * ratio);
-
-        ctx.setTransform(
-          ratio, 0, 0, ratio, 0, 0
-        );
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       }
 
       function burst() {
+        if (!ctx || reduceMotion) return;
         const x = width * (.18 + Math.random() * .64);
         const y = height * (.12 + Math.random() * .42);
-
-        const color = colors[
-          Math.floor(Math.random() * colors.length)
-        ];
-
+        const color = colors[Math.floor(Math.random() * colors.length)];
         const count = 28;
 
         for (let i = 0; i < count; i++) {
           const angle = (Math.PI * 2 * i) / count;
           const speed = 0.7 + Math.random() * 2;
-
           particles.push({
             x,
             y,
@@ -318,70 +460,41 @@
 
       function draw(time) {
         ctx.clearRect(0, 0, width, height);
-
         if (time - lastBurst > 1450) {
           burst();
           lastBurst = time;
         }
-
-        particles = particles.filter(
-          p => p.life > 0
-        );
-
+        particles = particles.filter(p => p.life > 0);
         for (const p of particles) {
           p.x += p.vx;
           p.y += p.vy;
           p.vy += 0.018;
           p.vx *= 0.985;
           p.life -= 1;
-
-          ctx.globalAlpha = Math.max(
-            0,
-            p.life / p.maxLife
-          );
-
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
           ctx.fillStyle = p.color;
           ctx.beginPath();
-          ctx.arc(
-            p.x,
-            p.y,
-            p.radius,
-            0,
-            Math.PI * 2
-          );
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
           ctx.fill();
         }
-
         ctx.globalAlpha = 1;
-
         animationFrame = requestAnimationFrame(draw);
       }
 
-      resize();
-
-      window.addEventListener(
-        'resize',
-        resize,
-        { passive: true }
-      );
-
-      burst();
-
-      animationFrame = requestAnimationFrame(draw);
-
-      // Menghemat daya saat tab tidak aktif
-      document.addEventListener(
-        'visibilitychange',
-        () => {
+      if (ctx && !reduceMotion) {
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        burst();
+        animationFrame = requestAnimationFrame(draw);
+        document.addEventListener('visibilitychange', () => {
           if (document.hidden) {
             cancelAnimationFrame(animationFrame);
           } else {
             lastBurst = performance.now();
             animationFrame = requestAnimationFrame(draw);
           }
-        }
-      );
-
+        });
+      }
     })();
   </script>
 
