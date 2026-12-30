@@ -409,6 +409,7 @@
           <p class="doa-text" id="doaText"></p>
         </div>
 
+        <a class="btn-back" id="galleryLink" href="galeri.html" style="text-decoration:none">Lihat kilas balik 2026</a>
         <button type="button" class="btn-back" id="backBtn">Kembali</button>
 
         <div class="open-box-wrap" aria-hidden="true">
@@ -432,9 +433,9 @@
 
   <script>
     (() => {
-      // Ambil nama penerima dari URL (?untuk=Nama)
+      // Ambil nama penerima dari URL (?nama=Nama atau ?untuk=Nama)
       const params = new URLSearchParams(window.location.search);
-      const rawName = (params.get("untuk") || "").trim();
+      const rawName = (params.get("nama") || params.get("untuk") || "").trim();
       const recipientPill = document.getElementById("recipientPill");
       if (rawName) {
         recipientPill.textContent = `Untuk ${rawName}`;
@@ -547,5 +548,6 @@
       window.addEventListener("resize", resizeCanvas, { passive: true });
     })();
   </script>
+  <script>document.getElementById("galleryLink").href = "galeri.html" + location.search;</script>
 </body>
 </html>
